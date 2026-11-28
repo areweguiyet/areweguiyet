@@ -364,3 +364,15 @@ tags = [
   "css",       
   "macos", 
 ]
+
+[crate.halcyon-rs]
+name = "Halcyon"
+tags = [
+  "winit",
+  "wgpu",
+  "webgpu",
+  "macos",
+  "linux",
+  "winapi",
+  "wasm",
+]
