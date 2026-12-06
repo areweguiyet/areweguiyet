@@ -24,12 +24,9 @@
 [crate.native-gui]
 name = "Native GUI"
 tags = [
-  "native",
-  "cross-platform",
   "winapi",
   "gtk",
   "macos",
-  "accessibility",
 ]
 
 [crate.blinc_app]
