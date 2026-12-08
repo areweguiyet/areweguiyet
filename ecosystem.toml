@@ -364,3 +364,7 @@ tags = [
   "css",       
   "macos", 
 ]
+
+[crate.irui]
+name = "IRUI"
+tags = ["immediate", "winit"]
