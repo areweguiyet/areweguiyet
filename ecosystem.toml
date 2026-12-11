@@ -364,3 +364,18 @@ tags = [
   "css",       
   "macos", 
 ]
+
+[crate.parallax]
+name = "Parallax"
+description = "Takes GPUI apps to Android, iOS, the web and touchscreens, and keeps up with Zed's GPUI. Adds touch and text input ported from Flutter, ready-made widgets that all animate, CSS-like styling, custom shaders, native views and accessibility."
+tags = [
+  "cross-platform",
+  "android",
+  "ios",
+  "wasm",
+  "webgpu",
+  "macos",
+  "linux",
+  "winapi",
+  "accessibility",
+]
