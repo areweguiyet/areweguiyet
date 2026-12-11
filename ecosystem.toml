@@ -364,3 +364,18 @@ tags = [
   "css",       
   "macos", 
 ]
+
+[crate.parallax]
+name = "Parallax"
+description = "Run one GPUI app on Android, iOS, the web, macOS, Windows and Linux, with touch and gestures, widgets, motion, native UI and accessibility."
+tags = [
+  "cross-platform",
+  "android",
+  "ios",
+  "wasm",
+  "webgpu",
+  "macos",
+  "linux",
+  "winapi",
+  "accessibility",
+]
