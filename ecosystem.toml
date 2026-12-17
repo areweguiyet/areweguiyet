@@ -364,3 +364,19 @@ tags = [
   "css",       
   "macos", 
 ]
+
+[crate.bern]
+name = "Bern UI"
+description = "Cross-platform native UI framework for Rust without WebView — compiles declarative Rust ui! into SwiftUI, WinUI 3, GTK 4, Qt 6, Jetpack Compose, GPUI, and Web, with ejectable native projects."
+docs = "https://bern.aimes-soft.com/docs"
+tags = [
+  "native",
+  "declarative",
+  "cross-platform",
+  "macos",
+  "windows",
+  "linux",
+  "ios",
+  "android",
+  "wasm",
+]
