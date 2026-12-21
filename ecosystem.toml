@@ -364,3 +364,17 @@ tags = [
   "css",       
   "macos", 
 ]
+
+[crate.taut]
+tags = [
+  "immediate",
+  "native",
+  "cross-platform",
+  "accessibility",
+  "winapi",
+  "macos",
+  "linux",
+  "ios",
+  "android",
+  "wasm",
+]
