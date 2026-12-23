@@ -364,3 +364,7 @@ tags = [
   "css",       
   "macos", 
 ]
+
+[crate.glassmere]
+name = "Glassmere"
+tags = ["immediate", "winit", "accessibility"]
