@@ -364,3 +364,15 @@ tags = [
   "css",       
   "macos", 
 ]
+
+[crate.ruin]
+name = "Ruin"
+tags = [
+  "html",
+  "css",
+  "immediate",
+  "declarative",
+  "cross-platform",
+  "embedded",
+  "wgpu",
+]
