@@ -364,3 +364,14 @@ tags = [
   "css",       
   "macos", 
 ]
+
+[crate.nsh-shadcn]
+name = "nsh-shadcn"
+tags = [
+  "native",
+  "cross-platform",
+  "macos",
+  "linux",
+  "android",
+  "ios",
+]
