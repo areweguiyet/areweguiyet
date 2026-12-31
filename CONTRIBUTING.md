@@ -24,6 +24,10 @@ For projects/libraries/etc not on crates.io, or that are not well represented
 by a single crate, you can provide all the fields, along with `skip-crates-io`
 to prevent checking against crates.io.
 
+For the `accessibility` tag, add a brief note and a link to the project's
+screen reader documentation in [the notes](content/ecosystem/accessibility.md).
+Mention any platform, version or feature restrictions that matter.
+
 
 ## Submitting a news link
 
