@@ -85,6 +85,9 @@ p {
 }
 
 .centered-content {
+    box-sizing: border-box;
+    max-width: 100%;
+    overflow-wrap: anywhere;
     padding: 5px;
 }
 
@@ -212,29 +215,74 @@ section.centered-content {
 }
 
 .ecosystem-tags > li {
-    flex: 1 0 50px;
-    padding: 5px;
-    padding-bottom: 2px;
-    border-bottom: 3px solid #a28a6f;
+    flex: 1 0 auto;
+    max-width: calc(100% - 2px);
+    display: flex;
+    align-items: center;
+    justify-content: center;
     margin: 1px;
-    background: #a28a6f;
-    color: #eee;
+    min-height: 32px;
+    background: #ede4d9;
+    color: #432e18;
+}
+
+.ecosystem-tags button, #clear-tags {
+    font: inherit;
+    overflow-wrap: anywhere;
+    padding: 6px 9px;
+    min-height: 32px;
+    background: #704f2d;
+    color: white;
+    border: 1px solid transparent;
     cursor: pointer;
-    text-align: center;
-
-    transition: border-color 0.4s ease-in;
 }
 
-.ecosystem-tags > li.active {
-    border-color: #eee
+.ecosystem-tags button {
+    flex: auto;
+    align-self: stretch;
 }
 
-/* Only enable hover effect when well supported (since we also use the border
-color to signify active items) */
-@media (hover: hover) {
-    .ecosystem-tags > li:hover {
-        border-color: #ccc;
-    }
+.ecosystem-tags button:hover, #clear-tags:hover {
+    background: #4d361f;
+}
+
+.ecosystem-tags button[aria-pressed="true"] {
+    background: #f1dd6f;
+    color: #222;
+    text-decoration: underline;
+    text-underline-offset: 3px;
+}
+
+.ecosystem-tags button:focus-visible, #clear-tags:focus-visible {
+    outline: 2px solid currentColor;
+    outline-offset: -4px;
+}
+
+.ecosystem-navigator h2 {
+    color: inherit;
+}
+
+.ecosystem-navigator p a, #screen-readers a {
+    color: inherit;
+    text-decoration: underline;
+}
+
+#clear-tags {
+    border-color: currentColor;
+    margin-right: 8px;
+}
+
+#screen-readers {
+    line-height: 1.5;
+}
+
+#screen-readers summary {
+    cursor: pointer;
+    font-size: 18px;
+}
+
+#screen-readers li {
+    margin-block: 6px;
 }
 
 .ecosystem-card > header {

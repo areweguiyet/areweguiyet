@@ -2,7 +2,7 @@
 {% import "macros.tera.html" as macros %}
 
 {% block head %}
-<script src="{{ get_url(path="tag_sorting.js") }}" async></script>
+<script src="{{ get_url(path="tag_sorting.js") }}" defer></script>
 {% endblock head%}
 
 {% block content %}
@@ -39,22 +39,32 @@
 <section id="ecosystem" class="ecosystem-navigator">
     <div class="centered-content">
         <h2><a href="#ecosystem">Ecosystem</a></h2>
-        <p>Select a tag (or tags) below to only show relevant crates. All crates will be shown when no tags are selected.</p>
-        <ul class="ecosystem-tags" id="ecosystem-tags">
-            {% set ecosystem = get_section(path="ecosystem/_index.md") %}
-            {% for page in ecosystem.pages | sort(attribute="title") %}
-                <li
-                    {% if page.description %}
-                        title="{{ page.description | addslashes }}"
-                    {% endif %}
-                    data-ecosystem-tag="{{ page.slug }}"
-                    onclick="toggleTagFilter('{{ page.slug }}')"
-                >{{ page.title }}</li>
-            {% endfor %}
-        </ul>
+        <div id="ecosystem-filters" hidden>
+            <p>Choose one or more tags to show crates matching any of them. Clear all tags to show all crates.</p>
+            <ul class="ecosystem-tags" id="ecosystem-tags" aria-label="Filter crates by tag">
+                {% set ecosystem = get_section(path="ecosystem/_index.md") %}
+                {% for page in ecosystem.pages | sort(attribute="title") %}
+                    <li>
+                        <button type="button" data-ecosystem-tag="{{ page.slug }}" aria-pressed="false"
+                            {% if page.description %}title="{{ page.description }}"{% endif %}
+                        >{{ page.title }}</button>
+                    </li>
+                {% endfor %}
+            </ul>
+            <p>
+                <button type="button" id="clear-tags">Clear all tags</button>
+                <span id="crate-count" role="status"></span>
+                <a href="#crates">Skip to crates</a>
+            </p>
+        </div>
+        {% set notes = get_page(path="ecosystem/accessibility.md") %}
+        <details id="screen-readers">
+            <summary>Screen reader support and limitations by project</summary>
+            {{ notes.content | safe }}
+        </details>
     </div>
 </section>
-<section class="ecosystem-crates centered-content">
+<section class="ecosystem-crates centered-content" id="crates" tabindex="-1" aria-label="Crates">
     {% set ecosystem_data = load_data(path="ecosystem.toml") %}
     {% set external_data = load_data(path="target/external_data.json") %}
     {% for crate_id, crate in ecosystem_data.crate %}
@@ -123,7 +133,7 @@
             {% if crate.tags %}
                 <ul class="ecosystem-tags">
                     {% for tag in crate.tags %}
-                        <li onclick="setTagFilter('{{ tag }}')">{{ tag }}</li>
+                        <li>{{ tag }}</li>
                     {% endfor %}
                 </ul>
             {% endif %}

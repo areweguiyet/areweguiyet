@@ -82,6 +82,7 @@ name = "GemGui"
 [crate.gtk4]
 name = "GTK 4"
 tags = [
+  "accessibility",
   "gtk",
   "bindings",
 ]
@@ -143,6 +144,7 @@ tags = [
 name = "Slint"
 description = "Slint is a toolkit to efficiently develop fluid graphical user interfaces for any display: embedded devices and desktop applications. It comes with a fast OpenGL renderer, a designer-friendly markup language and is written in Rust. Triple-licensed: GPLv3, Royalty-free, and Commercial."
 tags = [
+  "accessibility",
   "proc-macro",
   "winit",
   "embedded",
@@ -163,6 +165,7 @@ tags = [
 
 [crate.egui]
 tags = [
+  "accessibility",
   "immediate",
 ]
 
